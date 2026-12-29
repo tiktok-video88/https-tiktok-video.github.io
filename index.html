@@ -6,7 +6,16 @@
 <meta name="theme-color" content="#080808">
 <title>مشاهدة الفيديو</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#080808;color:#fff;font-family:Arial,Tahoma,sans-serif}body{overflow:hidden}.app{height:100dvh;display:flex;flex-direction:column}.top{height:54px;display:flex;align-items:center;justify-content:center;gap:22px;background:#080808;z-index:2;font-weight:700}.top span{font-size:15px;color:#888}.top .active{color:#fff;position:relative}.top .active:after{content:"";position:absolute;bottom:-10px;left:25%;width:50%;height:3px;border-radius:5px;background:#fff}.stage{position:relative;flex:1;min-height:0;display:flex;justify-content:center;align-items:center;background:#101010}.video-wrap{height:100%;width:min(100vw,480px);position:relative;background:#000;overflow:hidden}.video-wrap video{height:100%;width:100%;object-fit:contain;background:#000}.shade{position:absolute;inset:auto 0 0;padding:70px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}.caption{font-size:15px;font-weight:600;margin-bottom:7px}.sub{font-size:13px;color:#eee}.actions{position:absolute;right:12px;bottom:105px;display:flex;flex-direction:column;gap:20px;align-items:center}.action{border:0;background:transparent;color:white;font-size:27px;text-shadow:0 2px 5px #000;padding:0;cursor:pointer}.action small{display:block;font-size:11px;text-align:center;margin-top:3px}.bottom{height:58px;background:#080808;display:flex;align-items:center;justify-content:space-around;color:#ddd;font-size:12px}.bottom div{text-align:center}.bottom b{display:block;font-size:20px;margin-bottom:2px}.notice{position:absolute;top:12px;left:12px;background:#0009;padding:7px 10px;border-radius:20px;font-size:11px;color:#ddd}@media(min-width:700px){.stage{padding:10px}.video-wrap{height:min(100%,760px);border-radius:10px}.top{height:60px}.bottom{height:64px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#080808;color:#fff;font-family:Arial,Tahoma,sans-serif}body{overflow:hidden}.app{height:100dvh;display:flex;flex-direction:column}.top{height:54px;display:flex;align-items:center;justify-content:center;gap:22px;background:#080808;z-index:2;font-weight:700}.top span{font-size:15px;color:#888}.top .active{color:#fff;position:relative}.top .active:after{content:"";position:absolute;bottom:-10px;left:25%;width:50%;height:3px;border-radius:5px;background:#fff}.stage{position:relative;flex:1;min-height:0;display:flex;justify-content:center;align-items:center;background:#101010}.video-wrap{height:100%;width:min(100vw,480px);position:relative;background:#000;overflow:hidden}.video-wrap video{height:100%;width:100%;object-fit:contain;background:#000}.shade{position:absolute;inset:auto 0 0;padding:70px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}.caption{font-size:15px;font-weight:600;margin-bottom:7px}.sub{font-size:13px;color:#eee}.actions{position:absolute;right:12px;bottom:105px;display:flex;flex-direction:column;gap:20px;align-items:center}.action{border:0;background:transparent;color:white;font-size:27px;text-shadow:0 2px 5px #000;padding:0;cursor:pointer}.action small{display:block;font-size:11px;text-align:center;margin-top:3px}.bottom{height:58px;background:#080808;display:flex;align-items:center;justify-content:space-around;color:#ddd;font-size:12px}.bottom div{text-align:center}.bottom b{display:block;font-size:20px;margin-bottom:2px}.notice{position:absolute;top:12px;left:12px;background:#0009;padding:7px 10px;border-radius:20px;font-size:11px;color:#ddd}.camera-panel{width:min(calc(100% - 28px),480px);margin:18px auto 26px;background:#181818;border:1px solid #333;border-radius:14px;padding:16px;color:#fff}
+.camera-panel h2{font-size:18px;margin:0 0 8px}.camera-panel p{font-size:13px;line-height:1.6;color:#ccc;margin:0 0 12px}
+.camera-buttons{display:flex;gap:9px;flex-wrap:wrap}.camera-buttons button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}
+.primary{background:#fe2c55;color:white}.secondary{background:#333;color:white}
+.camera-dialog{position:fixed;inset:0;z-index:10;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}
+.camera-dialog.open{display:flex}.camera-card{width:min(100%,480px);background:#171717;border:1px solid #444;border-radius:16px;padding:16px}
+.camera-card h2{font-size:18px;margin:0 0 8px}.camera-card p{font-size:13px;color:#ddd;line-height:1.6}
+#cameraPreview{width:100%;max-height:55vh;background:#000;border-radius:10px;object-fit:contain;display:none}
+.camera-status{font-size:12px;color:#bbb;min-height:18px;margin:8px 0}.camera-card .camera-buttons{margin-top:12px}
+@media(min-width:700px){.stage{padding:10px}.video-wrap{height:min(100%,760px);border-radius:10px}.top{height:60px}.bottom{height:64px}}
 </style>
 </head>
 <body>
@@ -29,6 +38,27 @@
   </main>
   <footer class="bottom"><div><b>⌂</b>الرئيسية</div><div><b>⌕</b>اكتشف</div><div><b>＋</b>إضافة</div><div><b>◉</b>الملف الشخصي</div></footer>
 </div>
+
+<section class="camera-panel" aria-labelledby="cameraTitle">
+  <h2 id="cameraTitle">التقاط صورة بالكاميرا</h2>
+  <p>يمكنك اختيار تشغيل الكاميرا ثم التقاط صورة لنفسك. لن تُلتقط أي صورة دون ضغطك على زر الالتقاط، ولن تُرسل الصورة إلى صاحب الموقع؛ سيتم تنزيلها على جهازك فقط.</p>
+  <div class="camera-buttons"><button class="primary" id="openCamera" type="button">تشغيل الكاميرا</button></div>
+</section>
+
+<div class="camera-dialog" id="cameraDialog" role="dialog" aria-modal="true" aria-labelledby="cameraDialogTitle">
+  <div class="camera-card">
+    <h2 id="cameraDialogTitle">موافقة على استخدام الكاميرا</h2>
+    <p>إذا تابعت، سيطلب المتصفح إذناً لتشغيل الكاميرا. لن يتم التقاط صورة إلا بعد ضغطك على «التقط الصورة واحفظها»، وستبقى الصورة على جهازك.</p>
+    <video id="cameraPreview" autoplay muted playsinline></video>
+    <canvas id="cameraCanvas" hidden></canvas>
+    <div class="camera-status" id="cameraStatus">الكاميرا متوقفة.</div>
+    <div class="camera-buttons">
+      <button class="primary" id="startCamera" type="button">موافق، شغّل الكاميرا</button>
+      <button class="secondary" id="takePhoto" type="button" disabled>التقط الصورة واحفظها</button>
+      <button class="secondary" id="closeCamera" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
 <script>
 // Optional link format: ?video=6816681381. The ID is a label for this bundled video.
 const params = new URLSearchParams(location.search);
@@ -41,6 +71,41 @@ document.getElementById('share').addEventListener('click', async () => {
   try { if (navigator.share) await navigator.share(data); else await navigator.clipboard.writeText(location.href); }
   catch (_) {}
 });
+
+const cameraDialog = document.getElementById('cameraDialog');
+const cameraPreview = document.getElementById('cameraPreview');
+const cameraStatus = document.getElementById('cameraStatus');
+const takePhotoButton = document.getElementById('takePhoto');
+let cameraStream = null;
+document.getElementById('openCamera').addEventListener('click', () => cameraDialog.classList.add('open'));
+document.getElementById('startCamera').addEventListener('click', async () => {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    cameraStatus.textContent = 'الكاميرا غير متاحة. افتح الموقع عبر HTTPS واستخدم متصفحاً حديثاً.'; return;
+  }
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    cameraPreview.srcObject = cameraStream; cameraPreview.style.display = 'block';
+    takePhotoButton.disabled = false;
+    cameraStatus.textContent = 'الكاميرا تعمل. لن تُلتقط صورة إلا عند ضغط زر الالتقاط.';
+  } catch (error) { cameraStatus.textContent = 'لم يتم تشغيل الكاميرا. تحقق من إذن المتصفح أو اختر السماح.'; }
+});
+takePhotoButton.addEventListener('click', () => {
+  if (!cameraStream || !cameraPreview.videoWidth) { cameraStatus.textContent = 'انتظر حتى تظهر صورة الكاميرا ثم حاول مجدداً.'; return; }
+  const canvas = document.getElementById('cameraCanvas');
+  canvas.width = cameraPreview.videoWidth; canvas.height = cameraPreview.videoHeight;
+  canvas.getContext('2d').drawImage(cameraPreview,0,0);
+  canvas.toBlob(blob => {
+    if (!blob) { cameraStatus.textContent = 'تعذر إنشاء الصورة.'; return; }
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = 'my-camera-photo.jpg'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1500);
+    cameraStatus.textContent = 'تم حفظ الصورة على جهازك. لم يتم إرسالها إلى أي جهة.';
+  },'image/jpeg',0.92);
+});
+function stopCamera(){ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;} cameraPreview.srcObject=null;cameraPreview.style.display='none';takePhotoButton.disabled=true; }
+document.getElementById('closeCamera').addEventListener('click',()=>{stopCamera();cameraDialog.classList.remove('open');});
+cameraDialog.addEventListener('click',e=>{if(e.target===cameraDialog){stopCamera();cameraDialog.classList.remove('open');}});
+window.addEventListener('pagehide',stopCamera);
 </script>
 </body>
 </html>
